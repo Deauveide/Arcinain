@@ -1,0 +1,231 @@
+{
+  "modulo2": [
+    [
+      {
+        "id": "OBRA_09",
+        "ancho": 1.2,
+        "alto": 1.6
+      },
+      {
+        "id": "OBRA_10",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_11",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_12",
+        "ancho": 1,
+        "alto": 1.6
+      },
+      {
+        "id": "OBRA_13",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_14",
+        "ancho": 1.595,
+        "alto": 1.2
+      }
+    ],
+    [
+      {
+        "id": "OBRA_15",
+        "ancho": 1.6,
+        "alto": 1.2
+      },
+      {
+        "id": "OBRA_16",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_17",
+        "ancho": 1.6,
+        "alto": 1.2
+      }
+    ],
+    [
+      {
+        "id": "OBRA_18",
+        "ancho": 1.6,
+        "alto": 1.2
+      }
+    ]
+  ],
+  "modulo3": [
+    [
+      {
+        "id": "OBRA_19",
+        "ancho": 1.14,
+        "alto": 1.2
+      }
+    ],
+    [
+      {
+        "id": "OBRA_20",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_21",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_22",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_23",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_24",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_25",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ]
+  ],
+  "modulo4": [
+    [
+      {
+        "id": "OBRA_26",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_27",
+        "ancho": 1,
+        "alto": 1.6
+      },
+      {
+        "id": "OBRA_28",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_29",
+        "ancho": 1.6,
+        "alto": 1
+      }
+    ],
+    [
+      {
+        "id": "OBRA_30",
+        "ancho": 1.6,
+        "alto": 1
+      }
+    ],
+    [
+      {
+        "id": "OBRA_31",
+        "ancho": 1,
+        "alto": 1.5
+      },
+      {
+        "id": "OBRA_32",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_33",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_34",
+        "ancho": 1.6,
+        "alto": 1
+      }
+    ]
+  ],
+  "modulo5": [
+    [
+      {
+        "id": "OBRA_35",
+        "ancho": 1.6,
+        "alto": 1
+      }
+    ],
+    [
+      {
+        "id": "OBRA_36",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_37",
+        "ancho": 1,
+        "alto": 1.6
+      }
+    ],
+    [
+      {
+        "id": "OBRA_38",
+        "ancho": 1.6,
+        "alto": 1
+      }
+    ],
+    [
+      {
+        "id": "OBRA_39",
+        "ancho": 1.5,
+        "alto": 1
+      }
+    ],
+    [
+      {
+        "id": "OBRA_40",
+        "ancho": 1.6,
+        "alto": 1.195
+      }
+    ],
+    [
+      {
+        "id": "OBRA_41",
+        "ancho": 1.2,
+        "alto": 1.6
+      }
+    ]
+  ]
+}

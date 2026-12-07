@@ -198,5 +198,863 @@
     "creditos": "Archivo de prensa de Arcinaín Muñoz",
     "web": "./assets/obras/web/OBRA_08.jpg",
     "parada": "PARADA_08"
+  },
+  {
+    "id": "OBRA_09",
+    "nodo": "OBRA_09",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Cañero en Azul"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Gente del Común. Tema: Paisaje urbano. Código JG-AM 1119. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1119",
+    "web": "./assets/obras/web/OBRA_09.jpg",
+    "parada": "PARADA_09"
+  },
+  {
+    "id": "OBRA_10",
+    "nodo": "OBRA_10",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Cañero Duro"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Gente del Común. Tema: Paisaje urbano. Código JG-AM 1110. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1110",
+    "web": "./assets/obras/web/OBRA_10.jpg",
+    "parada": "PARADA_10"
+  },
+  {
+    "id": "OBRA_11",
+    "nodo": "OBRA_11",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Cañero con Arco"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Gente del Común. Tema: Paisaje urbano. Código JG-AM 1115. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1115",
+    "web": "./assets/obras/web/OBRA_11.jpg",
+    "parada": "PARADA_11"
+  },
+  {
+    "id": "OBRA_12",
+    "nodo": "OBRA_12",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "La Pose"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Gente del Común; Arlequín. Tema: Paisaje urbano. Código JG-AM 1109. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1109",
+    "web": "./assets/obras/web/OBRA_12.jpg",
+    "parada": "PARADA_12"
+  },
+  {
+    "id": "OBRA_13",
+    "nodo": "OBRA_13",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "La Espera"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Gente del Común; Arlequín. Tema: Paisaje urbano. Código JG-AM 1106. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1106",
+    "web": "./assets/obras/web/OBRA_13.jpg",
+    "parada": "PARADA_13"
+  },
+  {
+    "id": "OBRA_14",
+    "nodo": "OBRA_14",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Derechazo Frente a la Barrera"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Tauromaquia. Tema: Paisaje colombiano. Código JG-AM 1096. Medidas según la ficha técnica: 159,5 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.2,
+      "ancho_m": 1.595
+    },
+    "creditos": "Código JG-AM 1096",
+    "web": "./assets/obras/web/OBRA_14.jpg",
+    "parada": "PARADA_14"
+  },
+  {
+    "id": "OBRA_15",
+    "nodo": "OBRA_15",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Izquierdazo Oscuro"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Tauromaquia. Tema: Paisaje urbano. Código JG-AM 1116. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.2,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1116",
+    "web": "./assets/obras/web/OBRA_15.jpg",
+    "parada": "PARADA_15"
+  },
+  {
+    "id": "OBRA_16",
+    "nodo": "OBRA_16",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Rejoneo al Blanco"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Tauromaquia. Tema: Paisaje urbano. Código JG-AM 1114. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1114",
+    "web": "./assets/obras/web/OBRA_16.jpg",
+    "parada": "PARADA_16"
+  },
+  {
+    "id": "OBRA_17",
+    "nodo": "OBRA_17",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Frente a la Barrera"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Tauromaquia. Tema: Paisaje urbano. Código JG-AM 1097. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.2,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1097",
+    "web": "./assets/obras/web/OBRA_17.jpg",
+    "parada": "PARADA_17"
+  },
+  {
+    "id": "OBRA_18",
+    "nodo": "OBRA_18",
+    "modulo": "modulo2",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Pase de Pecho Amarillo"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Tauromaquia. Tema: Paisaje urbano. Código JG-AM 1095. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.2,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1095",
+    "web": "./assets/obras/web/OBRA_18.jpg",
+    "parada": "PARADA_18"
+  },
+  {
+    "id": "OBRA_19",
+    "nodo": "OBRA_19",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #1"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1075. Medidas según la ficha técnica: 120 × 114 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.2,
+      "ancho_m": 1.14
+    },
+    "creditos": "Código JG-AM 1075",
+    "web": "./assets/obras/web/OBRA_19.jpg",
+    "parada": "PARADA_19"
+  },
+  {
+    "id": "OBRA_20",
+    "nodo": "OBRA_20",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #2"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1094. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1094",
+    "web": "./assets/obras/web/OBRA_20.jpg",
+    "parada": "PARADA_20"
+  },
+  {
+    "id": "OBRA_21",
+    "nodo": "OBRA_21",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #3"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1099. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1099",
+    "web": "./assets/obras/web/OBRA_21.jpg",
+    "parada": "PARADA_21"
+  },
+  {
+    "id": "OBRA_22",
+    "nodo": "OBRA_22",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Ojos Cósmicos"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1098. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1098",
+    "web": "./assets/obras/web/OBRA_22.jpg",
+    "parada": "PARADA_22"
+  },
+  {
+    "id": "OBRA_23",
+    "nodo": "OBRA_23",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #4"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1118. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1118",
+    "web": "./assets/obras/web/OBRA_23.jpg",
+    "parada": "PARADA_23"
+  },
+  {
+    "id": "OBRA_24",
+    "nodo": "OBRA_24",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #5"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1129. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1129",
+    "web": "./assets/obras/web/OBRA_24.jpg",
+    "parada": "PARADA_24"
+  },
+  {
+    "id": "OBRA_25",
+    "nodo": "OBRA_25",
+    "modulo": "modulo3",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Furia Compulsiva #6"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Eclosiones internas. Tema: El Cosmos. Código JG-AM 1122. Medidas según la ficha técnica: 120 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1122",
+    "web": "./assets/obras/web/OBRA_25.jpg",
+    "parada": "PARADA_25"
+  },
+  {
+    "id": "OBRA_26",
+    "nodo": "OBRA_26",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Piñáceas Rojizas"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1108. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1108",
+    "web": "./assets/obras/web/OBRA_26.jpg",
+    "parada": "PARADA_26"
+  },
+  {
+    "id": "OBRA_27",
+    "nodo": "OBRA_27",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Orquídea Reina"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1123. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1123",
+    "web": "./assets/obras/web/OBRA_27.jpg",
+    "parada": "PARADA_27"
+  },
+  {
+    "id": "OBRA_28",
+    "nodo": "OBRA_28",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Orquídea Silvestre"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1103. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1103",
+    "web": "./assets/obras/web/OBRA_28.jpg",
+    "parada": "PARADA_28"
+  },
+  {
+    "id": "OBRA_29",
+    "nodo": "OBRA_29",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Orquídea entre Platanillas"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1126. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1126",
+    "web": "./assets/obras/web/OBRA_29.jpg",
+    "parada": "PARADA_29"
+  },
+  {
+    "id": "OBRA_30",
+    "nodo": "OBRA_30",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Platanillas Rojas y Amarillas"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1112. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1112",
+    "web": "./assets/obras/web/OBRA_30.jpg",
+    "parada": "PARADA_30"
+  },
+  {
+    "id": "OBRA_31",
+    "nodo": "OBRA_31",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Orquídeas en Lila"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1107. Medidas según la ficha técnica: 100 × 150 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.5,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1107",
+    "web": "./assets/obras/web/OBRA_31.jpg",
+    "parada": "PARADA_31"
+  },
+  {
+    "id": "OBRA_32",
+    "nodo": "OBRA_32",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Flores Esquivas"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1124. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1124",
+    "web": "./assets/obras/web/OBRA_32.jpg",
+    "parada": "PARADA_32"
+  },
+  {
+    "id": "OBRA_33",
+    "nodo": "OBRA_33",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Platanilla Frijolera"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1125. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1125",
+    "web": "./assets/obras/web/OBRA_33.jpg",
+    "parada": "PARADA_33"
+  },
+  {
+    "id": "OBRA_34",
+    "nodo": "OBRA_34",
+    "modulo": "modulo4",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Helechos y Veraneras"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1113. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1113",
+    "web": "./assets/obras/web/OBRA_34.jpg",
+    "parada": "PARADA_34"
+  },
+  {
+    "id": "OBRA_35",
+    "nodo": "OBRA_35",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Flor de Loto"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1111. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1111",
+    "web": "./assets/obras/web/OBRA_35.jpg",
+    "parada": "PARADA_35"
+  },
+  {
+    "id": "OBRA_36",
+    "nodo": "OBRA_36",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Nenúfares Río Abajo"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1102. Medidas según la ficha técnica: 100 × 160 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1102",
+    "web": "./assets/obras/web/OBRA_36.jpg",
+    "parada": "PARADA_36"
+  },
+  {
+    "id": "OBRA_37",
+    "nodo": "OBRA_37",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Nenúfares Gemelos"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1128. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1
+    },
+    "creditos": "Código JG-AM 1128",
+    "web": "./assets/obras/web/OBRA_37.jpg",
+    "parada": "PARADA_37"
+  },
+  {
+    "id": "OBRA_38",
+    "nodo": "OBRA_38",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Nenúfares Mayores"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1120. Medidas según la ficha técnica: 160 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1120",
+    "web": "./assets/obras/web/OBRA_38.jpg",
+    "parada": "PARADA_38"
+  },
+  {
+    "id": "OBRA_39",
+    "nodo": "OBRA_39",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "En el Verde Oscuro"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1104. Medidas según la ficha técnica: 150 × 100 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1,
+      "ancho_m": 1.5
+    },
+    "creditos": "Código JG-AM 1104",
+    "web": "./assets/obras/web/OBRA_39.jpg",
+    "parada": "PARADA_39"
+  },
+  {
+    "id": "OBRA_40",
+    "nodo": "OBRA_40",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "En el Río Naranja"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Plantas típicas. Tema: Paisaje colombiano. Código JG-AM 1101. Medidas según la ficha técnica: 160 × 119,5 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.195,
+      "ancho_m": 1.6
+    },
+    "creditos": "Código JG-AM 1101",
+    "web": "./assets/obras/web/OBRA_40.jpg",
+    "parada": "PARADA_40"
+  },
+  {
+    "id": "OBRA_41",
+    "nodo": "OBRA_41",
+    "modulo": "modulo5",
+    "tipo": "plano",
+    "titulo": {
+      "es": "Río Verde, Puente Caldo"
+    },
+    "artista": {
+      "es": "Arcinaín Muñoz"
+    },
+    "tecnica": {
+      "es": "Óleo a pincel sobre lienzo"
+    },
+    "descripcion": {
+      "es": "Serie: Paisajes. Tema: Paisaje colombiano. Código JG-AM 1100. Medidas según la ficha técnica: 160 × 120 cm."
+    },
+    "anio": "1991",
+    "dimensiones": {
+      "alto_m": 1.6,
+      "ancho_m": 1.2
+    },
+    "creditos": "Código JG-AM 1100",
+    "web": "./assets/obras/web/OBRA_41.jpg",
+    "parada": "PARADA_41"
   }
 ]

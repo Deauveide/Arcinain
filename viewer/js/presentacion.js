@@ -41,6 +41,7 @@ export const AJUSTES = {
   // la ficha quedaba dentro del muro y no se veía.
   DESPEGUE_FICHA: 0.05,
   FICHA: { ancho: 0.24, alto: 0.16 },
+  ALTURA_LECTURA_FICHA: 1.35,   // m sobre el piso: centro mínimo de la ficha en obras grandes
   PROCESO: { ancho: 0.24, alto: 0.3 },
   CURATORIAL: { ancho: 0.8, alto: 1.4 },
 };
@@ -404,7 +405,10 @@ export function crearPresentacion(datos, contenido) {
       const fh = A.FICHA.alto;
       const separacion = paspartu ? A.SEPARACION_FICHA_PAPEL : A.SEPARACION_FICHA;
       const fx = -W / 2 - separacion - fw / 2;
-      const fy = -H / 2 + fh / 2;
+      // Alineada con el borde inferior del marco, pero nunca por debajo de la altura de lectura:
+      // en los lienzos de 1,60 m el borde inferior queda a 0,80 m del piso (D-52)
+      const zCentro = base.elements[13];   // altura del centro de la obra (traslación de su matriz de mundo)
+      const fy = Math.min(Math.max(-H / 2 + fh / 2, A.ALTURA_LECTURA_FICHA - zCentro), H / 2 - fh / 2);
       const mFicha = enObra(base, [fx, fy, A.DESPEGUE_FICHA], [fw, fh, 1]);
       const v0 = posiciones.length / 3;
       for (const [cx, cy] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) {
