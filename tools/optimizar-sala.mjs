@@ -19,8 +19,9 @@
 // Uso: npm run tools:optimizar [entrada.glb] [salida.glb]
 
 import { NodeIO } from '@gltf-transform/core';
-import { KHRMaterialsTransmission } from '@gltf-transform/extensions';
-import { dedup, flatten, join, prune, weld } from '@gltf-transform/functions';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { dedup, flatten, join, prune, textureCompress, weld } from '@gltf-transform/functions';
+import sharp from 'sharp';
 import { stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,7 +43,9 @@ function llamadasDeDibujo(doc) {
   return n;
 }
 
-const io = new NodeIO().registerExtensions([KHRMaterialsTransmission]);
+// ALL_EXTENSIONS incluye EXT_texture_webp, que three.js (GLTFLoader) lee sin decodificadores extra.
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+
 const doc = await io.read(ENTRADA);
 const raiz = doc.getRoot();
 const escena = raiz.getDefaultScene() ?? raiz.listScenes()[0];
@@ -99,7 +102,11 @@ if (raiz.listTextures().length === 0) {
 
 // cleanup: false → join no ejecuta su prune interno, que borraría los empties del contrato
 // (nodos hoja sin malla). keepLeaves: true los conserva en el prune explícito.
-await doc.transform(join({ keepNamed: false, cleanup: false }), weld(), prune({ keepLeaves: true }), dedup());
+await doc.transform(join({ keepNamed: false, cleanup: false }), weld(), prune({ keepLeaves: true, keepAttributes: true }), dedup());   // keepAttributes: conserva TEXCOORD_1 (luz horneada, D-46), que ningún material del GLB usa
+
+// 3b) Texturas de superficie (D-47): a WebP, 1024 px como máximo. La imagen de luz no viaja
+//     en el GLB: va aparte en sala-luz.webp (D-46).
+await doc.transform(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024], quality: 85 }));
 
 // 4) Quitar los nodos que quedaron vacíos dentro de los grupos tras fusionar, y dar nombres
 //    claros a las mallas fusionadas (los prefijos COL_ y PISO_ se conservan)

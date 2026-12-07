@@ -8,6 +8,7 @@ import { cargarSala, crearMarcadoresParada } from './scene.js';
 import { cargarContenido, crearPresentacion } from './presentacion.js';
 import { Navegacion } from './navigation.js';
 import { crearDebug } from './debug.js';
+import { aplicarLuzHorneada, crearEntorno } from './ambiente.js';
 
 const parametros = new URLSearchParams(location.search);
 const ES_DEBUG = parametros.get('debug') === '1';
@@ -100,7 +101,8 @@ async function iniciar() {
   const camara = new THREE.PerspectiveCamera(FOV_APAISADO, window.innerWidth / window.innerHeight, 0.05, perfil.lejos);
 
   // Luces mínimas y sin sombras: la arquitectura provisional lo necesita para verse; el modelo real usará luz horneada.
-  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.6));
+  const hemisferio = new THREE.HemisphereLight(0xffffff, 0x444444, 1.6);
+  escena.add(hemisferio);
   const sol = new THREE.DirectionalLight(0xffffff, 1.0);
   sol.position.set(3, 6, 2);
   escena.add(sol);
@@ -121,6 +123,14 @@ async function iniciar() {
     return;
   }
   escena.add(datos.raiz);
+  // Reflejos (D-49) y luz horneada de Blender (D-46). Con luz horneada, la luz de respaldo queda
+  // tenue: solo ilumina lo que no se horneó (marcos, fichas, lámparas, rieles, exterior).
+  crearEntorno(renderer, escena);
+  const conLuz = await aplicarLuzHorneada(datos.raiz, './assets/models');
+  if (conLuz > 0 && NOMBRE_SALA === 'sala.glb') {
+    hemisferio.intensity = 0.45;
+    sol.intensity = 0.25;
+  }
   // Marcos, fichas, lámparas y textos curatoriales (D-37 a D-39). Sin obras.json usa textos de ejemplo.
   const presentacion = crearPresentacion(datos, await cargarContenido());
   crearMarcadoresParada(datos);

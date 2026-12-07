@@ -7,7 +7,7 @@
 // El recinto se toma de PISO_*: el visitante no debe dejar de tener piso debajo.
 
 import { NodeIO } from '@gltf-transform/core';
-import { KHRMaterialsTransmission } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepararTriangulos, holgura, mover, distanciaTriangulo } from '../viewer/js/colisiones.js';
@@ -47,7 +47,7 @@ function posiciones(doc, filtro) {
   return salida;
 }
 
-const doc = await new NodeIO().registerExtensions([KHRMaterialsTransmission]).read(RUTA);
+const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(RUTA);
 const colision = prepararTriangulos(posiciones(doc, (n) => n.startsWith('COL_')));
 // Piso: todos sus triángulos (con cualquier altura) sirven para saber si hay piso debajo
 const piso = prepararTriangulos(posiciones(doc, (n) => n.startsWith('PISO_')));

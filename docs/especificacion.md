@@ -217,6 +217,23 @@ Definidos en el README (sección 2). Resumen: `SPAWN`, `OBRA_xx`, `PARADA_xx`, `
 - `?debug=1`: FPS, triángulos, draw calls, memoria de texturas, visualización de colisiones y nodos.
 - Desactiva el service worker.
 
+### 6.11 Realismo visual (D-46 a D-51)
+El realismo sale de lo que el visor puede sostener en un Meta Quest y en un celular: **luz calculada de antemano**, texturas reales y movimiento suave. Siguen prohibidas las sombras en tiempo real y el posprocesado pesado (sección 7).
+
+| Elemento | Cómo se logra | Dónde vive |
+|---|---|---|
+| **Luz** | Blender hornea con Cycles la luz de los focos, el tragaluz y el sol (directa + rebotes + sombras suaves) en una imagen de luz (*lightmap*) para toda la arquitectura, con un segundo juego de UV. El visor la aplica a muros, piso, techo y demás piezas fijas (D-46). | `tools/blender/hornear-luz.py` → `viewer/assets/models/sala-luz.webp` + `sala-luz.json` |
+| **Superficies** | Texturas PBR que se repiten (color, normal, rugosidad) de Poly Haven, licencia CC0: yeso pintado en muros, baldosa de terracota en el piso, yeso blanco en el techo, estuco crema afuera, metal en rieles y focos, nogal en bancas, zócalos y tótems (D-47). | `blender/texturas/` (fuente), dentro de `sala.glb` (comprimidas a WebP por `tools:optimizar`) |
+| **Marcos** | Moldura con perfil (no una caja), esquinas a inglete y madera; todos fusionados en una sola malla (D-48). | `viewer/js/presentacion.js` |
+| **Reflejos** | Mapa de entorno suave (`RoomEnvironment`) para el brillo del metal, el barniz y el piso (D-49). | `viewer/js/main.js` |
+| **Tipografías** | Cormorant Garamond (títulos) y Source Sans 3 (texto), licencia OFL, servidas desde el propio dominio; las fichas esperan a que carguen (D-50). | `viewer/assets/fuentes/` |
+| **Movimiento** | Aceleración y frenado al caminar, mirada amortiguada, deslizamiento suave hacia las paradas, balanceo leve al andar y polvo flotando en los haces de luz. Todo se apaga con `prefers-reduced-motion`, y el balanceo nunca se usa en VR (D-51). | `viewer/js/navigation.js`, `viewer/js/ambiente.js` |
+
+Reglas:
+- El GLB se sigue reemplazando sin tocar lógica (regla 11): la imagen de luz se reconoce por nombre (`sala-luz.webp` junto a `sala.glb`); si no existe, la sala se ve con la luz de respaldo actual.
+- Una malla recibe la luz horneada solo si trae segundo juego de UV (`TEXCOORD_1`); las piezas que se mueven o se generan en el visor (marcos, fichas, lámparas) usan la luz de respaldo y el mapa de entorno.
+- Presupuesto: imagen de luz de 4096 px como máximo; texturas de superficie de 1024 px; las llamadas de dibujo de la arquitectura no pasan de ~20.
+
 ## 7. Rendimiento y peso
 
 - Presupuesto: escena < ~100 000 triángulos, pocos draw calls (fusionar mallas estáticas), un solo renderer, sin sombras ni postprocesado pesado.
@@ -294,6 +311,13 @@ Criterios: la sala carga sin errores en Chrome de escritorio y en el modo celula
 - Gestión de color: sRGB, `NeutralToneMapping` validado contra ninguno con carta de color, obras unlit con `toneMapped = false`.
 
 Criterios: agregar una obra copiando una carpeta, llenando `ficha.md` y ejecutando `tools:obras` la hace aparecer en la sala sin tocar código; cada obra se ve a su tamaño según `alto_m` y `ancho_m`; la carta de color muestra la decisión de tone mapping documentada en `decisiones.md`.
+
+### Fase 2b — Realismo visual (6.11)
+- Texturas PBR en los materiales de Blender, con UV a escala real, y `tools:optimizar` que las comprime.
+- Horneado de luz (`tools/blender/hornear-luz.py`) y su aplicación en el visor.
+- Marcos con moldura, mapa de entorno, tipografías propias y movimiento suave.
+
+Criterios: muros, piso y techo muestran textura y luz con sombras suaves (rincones más oscuros, manchas de luz bajo los focos); los marcos tienen moldura visible; las fichas usan las tipografías propias en cualquier aparato; caminar acelera y frena sin tirones; con `prefers-reduced-motion` no hay balanceo, deslizamientos ni polvo; la escena sigue bajo ~100 000 triángulos y ~20 llamadas de dibujo de arquitectura.
 
 ### Fase 3 — VR
 - Teletransporte con puntero, snap turn, viñeta opcional, modo sentado o de pie, calibración de altura.
