@@ -9,6 +9,7 @@ import { cargarContenido, crearPresentacion } from './presentacion.js';
 import { Navegacion } from './navigation.js';
 import { crearDebug } from './debug.js';
 import { aplicarLuzHorneada, crearEntorno } from './ambiente.js';
+import { crearMusica } from './musica.js';
 
 const parametros = new URLSearchParams(location.search);
 const ES_DEBUG = parametros.get('debug') === '1';
@@ -180,8 +181,42 @@ async function iniciar() {
   ajustarCamara();
   window.addEventListener('resize', ajustarCamara);
 
+  // Música ambiente (D-56): botón en el HUD y tecla M (con el ratón bloqueado no se puede pulsar el botón)
+  const botonMusica = $('btn-musica');
+  // Tres canciones intercaladas por sala (ambiente-1 en la sala 1 y 4, -2 en la 2 y 5, -3 en la 3)
+  const PISTAS = [1, 2, 3].map((i) => `./assets/audio/ambiente-${i}.mp3`);
+  const musica = crearMusica(PISTAS, (activa) => {
+    botonMusica.textContent = t(activa ? 'musica.apagar' : 'musica.encender');
+    botonMusica.setAttribute('aria-pressed', String(activa));
+  }, () => { botonMusica.hidden = true; });
+  botonMusica.textContent = t(musica.activa ? 'musica.apagar' : 'musica.encender');
+  botonMusica.addEventListener('click', () => musica.alternar());
+  window.addEventListener('keydown', (e) => {
+    if ((e.key === 'm' || e.key === 'M') && !e.repeat && !$('hud').hidden) musica.alternar();
+  });
+
+  // Sala donde está el visitante: las ZONA_moduloN son empties en forma de caja (cubo de ±1
+  // escalado), así que se prueba el punto de la cámara en el espacio local de cada una.
+  datos.raiz.updateMatrixWorld(true);
+  const zonas = [];
+  datos.raiz.traverse((nodo) => {
+    const m = /^ZONA_modulo(\d+)$/.exec(nodo.name);
+    if (m) zonas.push({ n: Number(m[1]), inversa: nodo.matrixWorld.clone().invert() });
+  });
+  const puntoLocal = new THREE.Vector3(), posicionCamara = new THREE.Vector3();
+  function salaDe(posicion) {
+    for (const z of zonas) {
+      puntoLocal.copy(posicion).applyMatrix4(z.inversa);
+      if (Math.abs(puntoLocal.x) <= 1 && Math.abs(puntoLocal.y) <= 1 && Math.abs(puntoLocal.z) <= 1) return z.n;
+    }
+    return null;   // pasillo: sigue la música de la última sala
+  }
+  let esperaSala = 0;
+  if (ES_DEBUG) Object.assign(window.__visor, { musica, salaDe });
+
   // Entrar: oculta la pantalla de inicio y activa la navegación
   $('btn-entrar').addEventListener('click', () => {
+    musica.iniciar();   // dentro del gesto del visitante: el navegador permite el audio
     $('pantalla-inicio').hidden = true;
     $('hud').hidden = false;
     nav.activo = true;
@@ -201,6 +236,13 @@ async function iniciar() {
     ultimoInstante = ahora;
     nav.update(dt);
     presentacion.actualizar(dt);
+    // Cuatro veces por segundo basta para saber en qué sala está el visitante
+    esperaSala -= dt;
+    if (esperaSala <= 0) {
+      esperaSala = 0.25;
+      const sala = salaDe(camara.getWorldPosition(posicionCamara));
+      if (sala) musica.irASala(sala);
+    }
     renderer.render(escena, camara);
     debug?.actualizar(renderer);
   });
