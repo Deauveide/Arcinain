@@ -209,7 +209,7 @@ async function iniciar() {
       puntoLocal.copy(posicion).applyMatrix4(z.inversa);
       if (Math.abs(puntoLocal.x) <= 1 && Math.abs(puntoLocal.y) <= 1 && Math.abs(puntoLocal.z) <= 1) return z.n;
     }
-    return null;   // pasillo: sigue la música de la última sala
+    return null;   // pasillo
   }
   let esperaSala = 0;
   if (ES_DEBUG) Object.assign(window.__visor, { musica, salaDe });
@@ -240,8 +240,8 @@ async function iniciar() {
     esperaSala -= dt;
     if (esperaSala <= 0) {
       esperaSala = 0.25;
-      const sala = salaDe(camara.getWorldPosition(posicionCamara));
-      if (sala) musica.irASala(sala);
+      // Fuera de toda sala (pasillos) la música calla: cada sala solo se oye dentro de ella
+      musica.irASala(salaDe(camara.getWorldPosition(posicionCamara)));
     }
     renderer.render(escena, camara);
     debug?.actualizar(renderer);

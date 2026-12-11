@@ -1,0 +1,8 @@
+- generic [active] [ref=f6e1]:
+  - region "Museo Rayo":
+    - generic [ref=f6e4]:
+      - heading "Museo Rayo" [level=1] [ref=f6e5]
+      - paragraph [ref=f6e6]: Recorrido virtual 3D · Roldanillo, Valle del Cauca
+      - paragraph [ref=f6e7]: Arrastra la pantalla para mirar. Usa el joystick para moverte. Toca el piso o una parada para ir allí.
+      - status [ref=f6e9]: Cargando la sala…
+      - button "Entrar" [disabled] [ref=f6e11]

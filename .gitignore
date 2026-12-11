@@ -1,7 +1,2 @@
 # Secretos: nunca al repositorio (D-35)
 server/.env
-
-# Música con derechos de autor: solo local, no se publica (D-56).
-# Para tener música en línea, usar una pista con licencia libre y quitar estas líneas.
-musica de fondo/
-viewer/assets/audio/ambiente-*.mp3

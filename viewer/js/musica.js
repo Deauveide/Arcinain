@@ -1,22 +1,21 @@
-// Música ambiente de las salas (D-56).
+// Música de las salas (D-56).
 //
-// Varias canciones que se intercalan por sala: la sala N usa la canción (N - 1) % total
-// (con 3 canciones: sala 1 → 1, 2 → 2, 3 → 3, 4 → 1, 5 → 2). Al pasar de una sala a otra, la
-// canción anterior se desvanece mientras entra la nueva. En los pasillos (fuera de toda ZONA_)
-// sigue la de la última sala.
+// Cada sala tiene su canción y solo suena dentro de ella: la sala N usa la canción
+// (N - 1) % total (con 3 canciones: sala 1 → 1, 2 → 2, 3 → 3, 4 → 1, 5 → 2). En los pasillos
+// (fuera de toda ZONA_) no suena nada, y dos canciones nunca se oyen a la vez: al cambiar de
+// sala, la anterior termina de apagarse antes de que entre la nueva.
 //
-// Cada canción suena "de fondo": volumen bajo, agudos recortados (filtro pasabajos, como si
-// llegara desde otra sala) y en bucle. Se procesa en el navegador con Web Audio, así los
-// archivos no se tocan y cambiar una canción es solo reemplazar el archivo.
+// Se oye clara, sin filtros, a un volumen que deja apreciarla sin tapar la visita, en bucle y
+// con fundidos cortos de entrada y salida. Al volver a una sala, su canción sigue donde iba.
 //
 // Los navegadores no dejan sonar audio sin un gesto del visitante: arranca al pulsar "Entrar".
 // Se pausa cuando la pestaña queda oculta y recuerda (solo en este navegador) si se silenció.
 // Las canciones no se publican (derechos de autor): si falta un archivo, esa sala queda en
 // silencio; si faltan todos, el botón se oculta.
 
-const VOLUMEN = 0.22;          // ganancia final, 0 a 1
-const CORTE_HZ = 2200;         // frecuencia del pasabajos: menos = más lejana
-const FUNDIDO_S = 3;           // entrada, salida y cruce entre salas
+const VOLUMEN = 0.6;           // ganancia dentro de la sala, 0 a 1
+const ENTRADA_S = 2;           // fundido al entrar a una sala
+const SALIDA_S = 1.2;          // fundido al salir: corto, para que no se cuele en el pasillo
 const CLAVE = 'musica-silenciada';
 
 function leerSilencio() {
@@ -35,16 +34,18 @@ export function crearMusica(urls, alCambiar = () => {}, alFaltar = () => {}) {
   let ctx = null;
   let silenciada = leerSilencio();
   let iniciada = false;
-  let actual = 0;              // índice de la canción de la sala donde está el visitante
+  let actual = null;           // canción de la sala donde está el visitante (null: pasillo)
+  let sonando = null;          // canción que está sonando o apagándose
+  let entrada = 0;             // temporizador: la nueva canción espera a que la anterior se apague
   let faltantes = 0;
 
-  // Un canal por canción: elemento <audio> + filtro + ganancia (el grafo se arma al iniciar)
+  // Un canal por canción: elemento <audio> + ganancia (el grafo se arma al iniciar)
   const canales = urls.map((url) => {
     const audio = new Audio();
     audio.src = url;
     audio.loop = true;
     audio.preload = 'none';    // no descarga nada hasta que hace falta
-    const canal = { audio, ganancia: null, falta: false, temporizador: 0 };
+    const canal = { audio, ganancia: null, falta: false, pausa: 0 };
     audio.addEventListener('error', () => {
       if (canal.falta) return;
       canal.falta = true;
@@ -56,57 +57,66 @@ export function crearMusica(urls, alCambiar = () => {}, alFaltar = () => {}) {
 
   function montarGrafo() {
     const Contexto = window.AudioContext || window.webkitAudioContext;
-    if (!Contexto) return;     // sin Web Audio: suenan tal cual, solo con el volumen del elemento
+    if (!Contexto) return;     // sin Web Audio: se usa el volumen del elemento, sin fundidos
     ctx = new Contexto();
     for (const canal of canales) {
-      const fuente = ctx.createMediaElementSource(canal.audio);
-      const filtro = ctx.createBiquadFilter();
-      filtro.type = 'lowpass';
-      filtro.frequency.value = CORTE_HZ;
-      filtro.Q.value = 0.5;
       canal.ganancia = ctx.createGain();
       canal.ganancia.gain.value = 0;
-      fuente.connect(filtro).connect(canal.ganancia).connect(ctx.destination);
+      ctx.createMediaElementSource(canal.audio).connect(canal.ganancia).connect(ctx.destination);
     }
   }
 
-  function fundir(canal, destino) {
+  function fundir(canal, destino, segundos) {
     if (ctx && canal.ganancia) {
       const g = canal.ganancia.gain, ahora = ctx.currentTime;
       g.cancelScheduledValues(ahora);
       g.setValueAtTime(g.value, ahora);
-      g.linearRampToValueAtTime(destino, ahora + FUNDIDO_S);
+      g.linearRampToValueAtTime(destino, ahora + segundos);
     } else {
       canal.audio.volume = destino;
     }
   }
 
-  async function sonar(canal) {
+  async function encender(i) {
+    const canal = canales[i];
     if (canal.falta) return;
-    clearTimeout(canal.temporizador);
+    clearTimeout(canal.pausa);
+    sonando = i;
     try {
       // Sin await: resume() queda pendiente si el navegador no reconoce el gesto, y no debe frenar play()
       ctx?.resume().catch(() => {});
       await canal.audio.play();
-      fundir(canal, VOLUMEN);
+      fundir(canal, VOLUMEN, ENTRADA_S);
     } catch (error) {
       if (!canal.audio.error) console.warn('[música] No se pudo reproducir:', error);
     }
   }
 
-  function callar(canal) {
-    fundir(canal, 0);
+  function apagar(i) {
+    const canal = canales[i];
+    fundir(canal, 0, SALIDA_S);
     // Pausa al terminar el fundido para no gastar batería (la canción retoma donde iba)
-    clearTimeout(canal.temporizador);
-    canal.temporizador = setTimeout(() => canal.audio.pause(), FUNDIDO_S * 1000);
+    clearTimeout(canal.pausa);
+    canal.pausa = setTimeout(() => canal.audio.pause(), SALIDA_S * 1000 + 50);
   }
 
-  const debeSonar = () => iniciada && !silenciada && !document.hidden;
+  /** Deja sonar solo la canción que corresponde ahora (o ninguna). */
+  function sincronizar() {
+    clearTimeout(entrada);
+    const deseada = iniciada && !silenciada && !document.hidden ? actual : null;
+    if (deseada === sonando) {
+      if (deseada !== null) encender(deseada);   // por si se estaba apagando: vuelve a subir
+      return;
+    }
+    const habia = sonando;
+    if (habia !== null) { apagar(habia); sonando = null; }
+    if (deseada === null) return;
+    // Nunca dos canciones a la vez: la nueva entra cuando la anterior ya se apagó
+    if (habia === null) encender(deseada);
+    else entrada = setTimeout(() => encender(deseada), SALIDA_S * 1000);
+  }
 
-  document.addEventListener('visibilitychange', () => {
-    if (!iniciada || silenciada) return;
-    if (document.hidden) callar(canales[actual]); else sonar(canales[actual]);
-  });
+  document.addEventListener('visibilitychange', sincronizar);
 
   return {
     /** Llamar dentro del gesto del visitante (clic en "Entrar"). */
@@ -121,28 +131,25 @@ export function crearMusica(urls, alCambiar = () => {}, alFaltar = () => {}) {
           .catch(() => {});
       }
       montarGrafo();
-      if (debeSonar()) sonar(canales[actual]);
+      sincronizar();
       alCambiar(!silenciada);
     },
-    /** El visitante entró a la sala n (1, 2, …): cruza a la canción que le toca. */
+    /** Sala donde está el visitante (1, 2, …) o null si está en un pasillo. */
     irASala(n) {
       if (!canales.length) return;
-      const siguiente = (n - 1) % canales.length;
+      const siguiente = n ? (n - 1) % canales.length : null;
       if (siguiente === actual) return;
-      const anterior = canales[actual];
       actual = siguiente;
-      if (!debeSonar()) return;
-      callar(anterior);
-      sonar(canales[actual]);
+      sincronizar();
     },
     alternar() {
       silenciada = !silenciada;
       guardarSilencio(silenciada);
-      if (iniciada) { if (silenciada) callar(canales[actual]); else sonar(canales[actual]); }
+      sincronizar();
       alCambiar(!silenciada);
     },
     get activa() { return !silenciada; },
-    /** Para depuración: índice de la canción que toca y cuáles se están reproduciendo. */
+    /** Para depuración: canción de la sala actual y cuáles se están reproduciendo. */
     get estado() { return { actual, sonando: canales.map((c) => !c.audio.paused) }; },
   };
 }
