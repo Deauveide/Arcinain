@@ -3,7 +3,7 @@
 //               ratón con puntero bloqueado para mirar.
 //   Celular:    joystick virtual (izquierda) para moverse; arrastrar (derecha) para mirar;
 //               tocar el piso o una parada para ir allí.
-//   Ambos:      tocar o hacer clic en una obra acerca la cámara hasta encuadrarla de frente con su
+//   Ambos:      tocar o hacer clic en una obra (o su ficha) acerca la cámara hasta encuadrarla de frente con su
 //               ficha; tocarla otra vez devuelve al visitante a donde estaba (D-53).
 // El movimiento se comprueba contra los triángulos de COL_* (colisiones.js), con deslizamiento.
 

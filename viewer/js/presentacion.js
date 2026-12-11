@@ -331,6 +331,15 @@ export function crearPresentacion(datos, contenido) {
     // Para acercarse a la obra al tocarla (navigation.js): centro, frente, derecha y tamaño actuales
     obra.imagen.userData.encuadre = () => encuadreDeObra(obra);
     grupo.add(obra.imagen);
+    // Copia de la ficha para verla de cerca: invisible en el muro (la que se ve es la del atlas), pero
+    // el Raycaster de Three no mira `visible`, así que sirve para detectar el toque. Su textura en
+    // alta resolución se dibuja al tocarla por primera vez: la celda del atlas se vería borrosa de cerca.
+    obra.ficha = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ color: tinte, toneMapped: false }));
+    obra.ficha.name = `ficha_${obra.codigo}`;
+    obra.ficha.matrixAutoUpdate = false;
+    obra.ficha.visible = false;
+    obra.ficha.userData.encuadre = obra.imagen.userData.encuadre;
+    grupo.add(obra.ficha);
   }
 
   // Fichas: un atlas para todas
@@ -431,6 +440,8 @@ export function crearPresentacion(datos, contenido) {
       const zCentro = base.elements[13];   // altura del centro de la obra (traslación de su matriz de mundo)
       const fy = Math.min(Math.max(-H / 2 + fh / 2, A.ALTURA_LECTURA_FICHA - zCentro), H / 2 - fh / 2);
       const mFicha = enObra(base, [fx, fy, A.DESPEGUE_FICHA], [fw, fh, 1]);
+      // 1 mm por delante de la del atlas, para que al volver no parpadee contra ella
+      obra.ficha.matrix.copy(enObra(base, [fx, fy, A.DESPEGUE_FICHA + 0.001], [fw, fh, 1]));
       const v0 = posiciones.length / 3;
       for (const [cx, cy] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) {
         _p.set(cx, cy, 0).applyMatrix4(mFicha);
@@ -513,41 +524,60 @@ export function crearPresentacion(datos, contenido) {
     }
   }
 
-  // ---------------------------------------------------------- obra que sale del marco (D-53)
+  // ---------------------------------------------------------- obra o ficha que sale del muro (D-53)
   // Al tocarla, el lienzo se despega del muro (el marco queda vacío) y viene en curva hasta quedar
   // frente al visitante; al tocar otra vez o caminar, vuelve por el mismo camino a su marco.
+  // La ficha técnica hace lo mismo, con una copia en alta resolución.
   const DURACION = MOVIMIENTO_REDUCIDO ? 0.0001 : 0.8;   // s
   const DISTANCIA = 0.9;        // m delante de la cámara
-  const OCUPACION = 0.82;       // fracción de la vista que ocupa la obra
+  const OCUPACION = 0.82;       // fracción de la vista que ocupa la obra o la ficha
   const SALIDA = 0.6;           // m que sale del muro antes de curvar hacia la cámara
-  let destacada = null;         // { obra, camara, t, sentido }
+  let destacada = null;         // { obra, malla, muro, ancho, alto, camara, t, sentido }
 
-  function poseEnMuro(obra) {
-    const p = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Vector3();
-    enObra(obra.base, [0, 0, 0.02], [obra.ancho, obra.alto, 1]).decompose(p, q, e);
-    return { p, q, e };
+  /** Textura nítida de la ficha para verla de cerca (1024 px de ancho en vez de la celda del atlas). */
+  function texturaFichaDetalle(obra) {
+    const lienzo = document.createElement('canvas');
+    lienzo.width = 1024;
+    lienzo.height = Math.round((1024 * A.FICHA.alto) / A.FICHA.ancho);
+    dibujarFicha(lienzo.getContext('2d'), 0, 0, lienzo.width, lienzo.height, obra.info);
+    const textura = new THREE.CanvasTexture(lienzo);
+    textura.colorSpace = THREE.SRGBColorSpace;
+    textura.anisotropy = 4;
+    return textura;
   }
-  function poseFrente(obra, camara) {
+
+  function poseFrente(d) {
+    const { camara } = d;
     const tanV = Math.tan(THREE.MathUtils.degToRad(camara.fov) / 2);
     const visH = 2 * DISTANCIA * tanV, visW = visH * camara.aspect;
-    const k = Math.min((OCUPACION * visH) / obra.alto, (OCUPACION * visW) / obra.ancho);
+    const k = Math.min((OCUPACION * visH) / d.alto, (OCUPACION * visW) / d.ancho);
     const p = camara.getWorldPosition(new THREE.Vector3())
       .add(camara.getWorldDirection(new THREE.Vector3()).multiplyScalar(DISTANCIA));
-    return { p, q: camara.getWorldQuaternion(new THREE.Quaternion()), e: new THREE.Vector3(obra.ancho * k, obra.alto * k, 1) };
+    return { p, q: camara.getWorldQuaternion(new THREE.Quaternion()), e: new THREE.Vector3(d.ancho * k, d.alto * k, 1) };
   }
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
   function destacar(malla, camara) {
     if (destacada) return devolver();
-    const obra = obras.find((o) => o.imagen === malla);
+    const obra = obras.find((o) => o.imagen === malla || o.ficha === malla);
     if (!obra) return;
-    destacada = { obra, camara, t: 0, sentido: 1 };
+    const esFicha = malla === obra.ficha;
+    if (esFicha && !malla.material.map) malla.material.map = texturaFichaDetalle(obra);
+    // Pose en el muro, tomada de la matriz que dejó componer()
+    const muro = { p: new THREE.Vector3(), q: new THREE.Quaternion(), e: new THREE.Vector3() };
+    malla.matrix.decompose(muro.p, muro.q, muro.e);
+    destacada = {
+      obra, malla, muro, camara, t: 0, sentido: 1,
+      ancho: esFicha ? A.FICHA.ancho : obra.ancho,
+      alto: esFicha ? A.FICHA.alto : obra.alto,
+    };
     // Por delante de muros y marcos durante el vuelo. Sin prueba de profundidad tampoco escribe
     // profundidad, así que los halos aditivos (pasada de transparentes) se sumaban encima y la obra
     // parecía translúcida. Se mueve a la pasada de transparentes con renderOrder alto para que se
     // dibuje la última; con opacidad 1 sigue viéndose totalmente opaca.
-    const m = obra.imagen.material;
-    obra.imagen.renderOrder = 10;
+    const m = malla.material;
+    malla.visible = true;
+    malla.renderOrder = 10;
     m.depthTest = false;
     m.transparent = true;
     m.opacity = 1;
@@ -561,26 +591,27 @@ export function crearPresentacion(datos, contenido) {
     const d = destacada;
     d.t = Math.min(1, Math.max(0, d.t + (d.sentido * dt) / DURACION));
     const k = suave(d.t);
-    const a = poseEnMuro(d.obra), b = poseFrente(d.obra, d.camara);
-    // Curva: primero sale del muro (punto de control delante del marco), luego va hacia la cámara
+    const a = d.muro, b = poseFrente(d);
+    // Curva: primero sale del muro (punto de control delante del muro), luego va hacia la cámara
     const frente = new THREE.Vector3(d.obra.base.elements[8], d.obra.base.elements[9], d.obra.base.elements[10]).normalize();
     const control = a.p.clone().addScaledVector(frente, SALIDA);
     const p = a.p.clone().multiplyScalar((1 - k) ** 2).addScaledVector(control, 2 * (1 - k) * k).addScaledVector(b.p, k * k);
     const q = a.q.clone().slerp(b.q, k);
     const e = a.e.clone().lerp(b.e, k);
-    d.obra.imagen.matrix.compose(p, q, e);
+    d.malla.matrix.compose(p, q, e);
     if (d.t <= 0 && d.sentido < 0) {
-      d.obra.imagen.matrix.compose(a.p, a.q, a.e);
-      d.obra.imagen.renderOrder = 0;
-      d.obra.imagen.material.depthTest = true;
-      d.obra.imagen.material.transparent = false;
-      d.obra.imagen.material.needsUpdate = true;
+      d.malla.matrix.compose(a.p, a.q, a.e);
+      d.malla.renderOrder = 0;
+      d.malla.material.depthTest = true;
+      d.malla.material.transparent = false;
+      d.malla.material.needsUpdate = true;
+      if (d.malla === d.obra.ficha) d.malla.visible = false;   // en el muro se ve la del atlas
       destacada = null;
     }
   }
 
   return {
-    grupo, aplicarImagen, tocables: obras.map((o) => o.imagen),
+    grupo, aplicarImagen, tocables: obras.flatMap((o) => [o.imagen, o.ficha]),
     destacar, devolver, actualizar, hayDestacada: () => destacada !== null,
   };
 }
