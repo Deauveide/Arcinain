@@ -52,7 +52,7 @@ const SALAS = {
     [{ foto: 24, codigo: '1122', titulo: 'Furia Compulsiva #6', medidas: [120, 160], ...COSMOS }],
   ],
   modulo4: [
-    [{ foto: 38, codigo: '1108', titulo: 'Piñáceas Rojizas', medidas: [160, 100], ...PLANTAS }],
+    [{ foto: 38, codigo: '1108', titulo: 'Piñáceas Rojizas', medidas: [160, 100], giro: 90, ...PLANTAS }],
     [{ foto: 40, codigo: '1123', titulo: 'Orquídea Reina', medidas: [100, 160], ...PLANTAS },
      { foto: 44, codigo: '1103', titulo: 'Orquídea Silvestre', medidas: [100, 160], ...PLANTAS }],
     [{ foto: 42, codigo: '1126', titulo: 'Orquídea entre Platanillas', medidas: [160, 100], ...PLANTAS }],
@@ -65,11 +65,11 @@ const SALAS = {
   modulo5: [
     [{ foto: 36, codigo: '1111', titulo: 'Flor de Loto', medidas: [160, 100], giro: 180, ...PLANTAS }],
     [{ foto: 58, codigo: '1102', titulo: 'Nenúfares Río Abajo', medidas: [100, 160], ...PLANTAS }],
-    [{ foto: 62, codigo: '1128', titulo: 'Nenúfares Gemelos', medidas: [160, 100], ...PLANTAS }],
-    [{ foto: 64, codigo: '1120', titulo: 'Nenúfares Mayores', medidas: [160, 100], ...PLANTAS }],
+    [{ foto: 62, codigo: '1128', titulo: 'Nenúfares Gemelos', medidas: [160, 100], giro: 90, ...PLANTAS }],
+    [{ foto: 64, codigo: '1120', titulo: 'Nenúfares Mayores', medidas: [160, 100], giro: 180, ...PLANTAS }],
     [{ foto: 60, codigo: '1104', titulo: 'En el Verde Oscuro', medidas: [150, 100], ...PLANTAS }],
     [{ foto: 56, codigo: '1101', titulo: 'En el Río Naranja', medidas: [160, 119.5], ...PLANTAS }],
-    [{ foto: 66, codigo: '1100', titulo: 'Río Verde, Puente Caldo', medidas: [160, 120], serie: 'Paisajes', tema: 'Paisaje colombiano' }],
+    [{ foto: 66, codigo: '1100', titulo: 'Río Verde, Puente Caldo', medidas: [160, 120], giro: 90, serie: 'Paisajes', tema: 'Paisaje colombiano' }],
   ],
 };
 

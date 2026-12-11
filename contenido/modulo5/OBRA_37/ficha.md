@@ -3,8 +3,8 @@ titulo: Nenúfares Gemelos
 artista: Arcinaín Muñoz
 anio: 1991
 tecnica: Óleo a pincel sobre lienzo
-alto_m: 1.6
-ancho_m: 1
+alto_m: 1
+ancho_m: 1.6
 serie: Plantas típicas
 tema: Paisaje colombiano
 codigo: JG-AM 1128

@@ -18,6 +18,7 @@ import * as THREE from 'three';
 import { t, idioma } from './i18n.js';
 import { direccionDeMirada } from './scene.js';
 
+const MOVIMIENTO_REDUCIDO = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RE_CURATORIAL = /^CURATORIAL_modulo(\d+)$/;
 
 // ---------------------------------------------------------------- ajustes
@@ -170,10 +171,14 @@ function lienzoDeTexto({ anchoPx, altoPx, titulo, texto, fondo, color, tamTitulo
     cursor += tamTitulo * 0.6;
   }
   ctx.font = `${tamTexto}px ${FUENTE_SERIF}`;
-  for (const linea of partirLineas(ctx, texto, anchoPx - margen * 2)) {
-    if (cursor > altoPx - margen - tamTexto) break;
-    ctx.fillText(linea, margen, cursor);
-    cursor += tamTexto * 1.45;
+  // Párrafo por párrafo, con media línea de aire entre ellos
+  for (const parrafo of String(texto).split(/\n+/)) {
+    for (const linea of partirLineas(ctx, parrafo, anchoPx - margen * 2)) {
+      if (cursor > altoPx - margen - tamTexto) break;
+      ctx.fillText(linea, margen, cursor);
+      cursor += tamTexto * 1.45;
+    }
+    cursor += tamTexto * 0.6;
   }
   const textura = new THREE.CanvasTexture(lienzo);
   textura.colorSpace = THREE.SRGBColorSpace;
@@ -237,6 +242,20 @@ function enObra(base, posicion, escala, cuaternion = _q.identity()) {
   _p.set(...posicion);
   _s.set(...escala);
   return new THREE.Matrix4().multiplyMatrices(base, _m.compose(_p, cuaternion, _s));
+}
+
+/** Encuadre de una obra en coordenadas de mundo: centro, frente (sale del muro), derecha y medidas con marco. */
+function encuadreDeObra(obra) {
+  const e = obra.base.elements;
+  const marco = 2 * (AJUSTES.MARCO_ANCHO + obra.paspartu);
+  return {
+    centro: new THREE.Vector3(e[12], e[13], e[14]),
+    derecha: new THREE.Vector3(e[0], e[1], e[2]).normalize(),
+    frente: new THREE.Vector3(e[8], e[9], e[10]).normalize(),
+    ancho: obra.ancho + marco,
+    alto: obra.alto + marco,
+    ficha: AJUSTES.FICHA.ancho + (obra.paspartu ? AJUSTES.SEPARACION_FICHA_PAPEL : AJUSTES.SEPARACION_FICHA),
+  };
 }
 
 /** Instanced mesh con capacidad fija; las matrices se escriben en componer(). */
@@ -309,6 +328,8 @@ export function crearPresentacion(datos, contenido) {
     obra.imagen = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map: marcador, color: tinte, toneMapped: false }));
     obra.imagen.name = `imagen_${obra.codigo}`;
     obra.imagen.matrixAutoUpdate = false;
+    // Para acercarse a la obra al tocarla (navigation.js): centro, frente, derecha y tamaño actuales
+    obra.imagen.userData.encuadre = () => encuadreDeObra(obra);
     grupo.add(obra.imagen);
   }
 
@@ -492,5 +513,74 @@ export function crearPresentacion(datos, contenido) {
     }
   }
 
-  return { grupo, aplicarImagen };
+  // ---------------------------------------------------------- obra que sale del marco (D-53)
+  // Al tocarla, el lienzo se despega del muro (el marco queda vacío) y viene en curva hasta quedar
+  // frente al visitante; al tocar otra vez o caminar, vuelve por el mismo camino a su marco.
+  const DURACION = MOVIMIENTO_REDUCIDO ? 0.0001 : 0.8;   // s
+  const DISTANCIA = 0.9;        // m delante de la cámara
+  const OCUPACION = 0.82;       // fracción de la vista que ocupa la obra
+  const SALIDA = 0.6;           // m que sale del muro antes de curvar hacia la cámara
+  let destacada = null;         // { obra, camara, t, sentido }
+
+  function poseEnMuro(obra) {
+    const p = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Vector3();
+    enObra(obra.base, [0, 0, 0.02], [obra.ancho, obra.alto, 1]).decompose(p, q, e);
+    return { p, q, e };
+  }
+  function poseFrente(obra, camara) {
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camara.fov) / 2);
+    const visH = 2 * DISTANCIA * tanV, visW = visH * camara.aspect;
+    const k = Math.min((OCUPACION * visH) / obra.alto, (OCUPACION * visW) / obra.ancho);
+    const p = camara.getWorldPosition(new THREE.Vector3())
+      .add(camara.getWorldDirection(new THREE.Vector3()).multiplyScalar(DISTANCIA));
+    return { p, q: camara.getWorldQuaternion(new THREE.Quaternion()), e: new THREE.Vector3(obra.ancho * k, obra.alto * k, 1) };
+  }
+  const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+  function destacar(malla, camara) {
+    if (destacada) return devolver();
+    const obra = obras.find((o) => o.imagen === malla);
+    if (!obra) return;
+    destacada = { obra, camara, t: 0, sentido: 1 };
+    // Por delante de muros y marcos durante el vuelo. Sin prueba de profundidad tampoco escribe
+    // profundidad, así que los halos aditivos (pasada de transparentes) se sumaban encima y la obra
+    // parecía translúcida. Se mueve a la pasada de transparentes con renderOrder alto para que se
+    // dibuje la última; con opacidad 1 sigue viéndose totalmente opaca.
+    const m = obra.imagen.material;
+    obra.imagen.renderOrder = 10;
+    m.depthTest = false;
+    m.transparent = true;
+    m.opacity = 1;
+    m.needsUpdate = true;
+  }
+  function devolver() {
+    if (destacada) destacada.sentido = -1;
+  }
+  function actualizar(dt) {
+    if (!destacada) return;
+    const d = destacada;
+    d.t = Math.min(1, Math.max(0, d.t + (d.sentido * dt) / DURACION));
+    const k = suave(d.t);
+    const a = poseEnMuro(d.obra), b = poseFrente(d.obra, d.camara);
+    // Curva: primero sale del muro (punto de control delante del marco), luego va hacia la cámara
+    const frente = new THREE.Vector3(d.obra.base.elements[8], d.obra.base.elements[9], d.obra.base.elements[10]).normalize();
+    const control = a.p.clone().addScaledVector(frente, SALIDA);
+    const p = a.p.clone().multiplyScalar((1 - k) ** 2).addScaledVector(control, 2 * (1 - k) * k).addScaledVector(b.p, k * k);
+    const q = a.q.clone().slerp(b.q, k);
+    const e = a.e.clone().lerp(b.e, k);
+    d.obra.imagen.matrix.compose(p, q, e);
+    if (d.t <= 0 && d.sentido < 0) {
+      d.obra.imagen.matrix.compose(a.p, a.q, a.e);
+      d.obra.imagen.renderOrder = 0;
+      d.obra.imagen.material.depthTest = true;
+      d.obra.imagen.material.transparent = false;
+      d.obra.imagen.material.needsUpdate = true;
+      destacada = null;
+    }
+  }
+
+  return {
+    grupo, aplicarImagen, tocables: obras.map((o) => o.imagen),
+    destacar, devolver, actualizar, hayDestacada: () => destacada !== null,
+  };
 }

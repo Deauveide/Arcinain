@@ -157,6 +157,11 @@ async function iniciar() {
     palo: $('joystick-palo'),
   });
   nav.irANodo(datos.spawn);
+  // Tocar o hacer clic en una obra: sale del marco hacia el visitante; otra vez: vuelve (D-53)
+  nav.obras = presentacion.tocables;
+  nav.alTocarObra = (malla) => presentacion.destacar(malla, camara);
+  nav.alSoltarObra = () => presentacion.devolver();
+  nav.obraDestacada = () => presentacion.hayDestacada();
 
   // Depuración opcional
   const debug = ES_DEBUG ? crearDebug({ escena, datos, panel: $('debug-panel') }) : null;
@@ -195,6 +200,7 @@ async function iniciar() {
     const dt = (ahora - ultimoInstante) / 1000;
     ultimoInstante = ahora;
     nav.update(dt);
+    presentacion.actualizar(dt);
     renderer.render(escena, camara);
     debug?.actualizar(renderer);
   });

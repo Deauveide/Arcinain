@@ -62,6 +62,12 @@ for modulo, paredes in DISP.items():
             print(modulo, o['id'], f'pared {8 - k}', f'{o["alto"]} × {o["ancho"]} m', f'desde el centro del muro {centro_obra:+.2f} m')
             x += g + HUECO
 
+# Sala 1: también sin paneles provisionales; asomaban como bordes blancos detrás de los marcos
+# de los recortes (pedido del usuario, 7/12/2026)
+for p in [o for o in bpy.data.collections['Cupula_1'].objects if o.name.startswith('C1_Panel_')]:
+    d = p.data; objs.remove(p, do_unlink=True)
+    if d.users == 0: bpy.data.meshes.remove(d)
+
 n_obras = sum(1 for o in objs if o.name.startswith('OBRA_') and o.users_collection)
 print('OBRA_ en el archivo:', n_obras)
 bpy.ops.wm.save_mainfile()

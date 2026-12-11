@@ -1,6 +1,6 @@
 {
   "archivo": "sala-luz.webp",
-  "intensidad": 17.8703,
+  "intensidad": 17.8852,
   "canal_uv": 1,
   "nota": "Generado por tools/blender/materiales-y-luz.py (D-46). Intensidad = valor lineal que corresponde al blanco de la imagen."
 }

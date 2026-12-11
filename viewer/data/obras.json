@@ -660,8 +660,8 @@
     },
     "anio": "1991",
     "dimensiones": {
-      "alto_m": 1.6,
-      "ancho_m": 1
+      "alto_m": 1,
+      "ancho_m": 1.6
     },
     "creditos": "Código JG-AM 1108",
     "web": "./assets/obras/web/OBRA_26.jpg",
@@ -946,8 +946,8 @@
     },
     "anio": "1991",
     "dimensiones": {
-      "alto_m": 1.6,
-      "ancho_m": 1
+      "alto_m": 1,
+      "ancho_m": 1.6
     },
     "creditos": "Código JG-AM 1128",
     "web": "./assets/obras/web/OBRA_37.jpg",
@@ -1050,8 +1050,8 @@
     },
     "anio": "1991",
     "dimensiones": {
-      "alto_m": 1.6,
-      "ancho_m": 1.2
+      "alto_m": 1.2,
+      "ancho_m": 1.6
     },
     "creditos": "Código JG-AM 1100",
     "web": "./assets/obras/web/OBRA_41.jpg",

@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "espalda",
+    "sourcePath": "C:\\Users\\JUANC\\OneDrive\\Documentos\\Arcinain\\busto-img2threejs\\refs\\espalda.png",
+    "width": 768,
+    "height": 1020,
+    "foregroundCoverage": 0.5619,
+    "largestComponentFraction": 0.9854,
+    "pHash": 18054628342526699673,
+    "duplicateOfHash": null
+  }
+}

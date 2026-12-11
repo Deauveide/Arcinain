@@ -1,0 +1,62 @@
+[
+  {
+    "id": "modulo1",
+    "zona": "ZONA_modulo1",
+    "parada": "PARADA_modulo1",
+    "titulo": {
+      "es": "Arcinaín Muñoz, de Zarzal al mundo"
+    },
+    "introduccion": {
+      "es": "Arcinaín Muñoz López, pintor de Zarzal (Valle del Cauca), se formó en Bellas Artes de Cali y en la Escuela de San Jorge de Barcelona. En los años setenta la prensa de Cali siguió de cerca su carrera: el premio de arte autóctono de Arica (Chile), que rechazó por su desacuerdo con la dictadura; la retrospectiva de la galería Espacios (1978); su exposición en la Unesco de París (1979) y el ingreso de parte de su obra al Centro Pompidou (1982).\n«Para mí lo más importante es la figura humana en toda su dramática angustia», decía.\nMurió en Cali el 18 de mayo de 1992, a los 55 años. Estos recortes de su archivo de prensa son hoy uno de los pocos registros de su vida y su obra."
+    },
+    "audio": null
+  },
+  {
+    "id": "modulo2",
+    "zona": "ZONA_modulo2",
+    "parada": "PARADA_modulo2",
+    "titulo": {
+      "es": "Gente del común"
+    },
+    "introduccion": {
+      "es": "Cañeros con machete y sombrero, arlequines que posan y esperan, toreros frente a la barrera: en esta sala Arcinaín pone en el centro a la gente del común. Son óleos de 1991, de las series Gente del Común y Tauromaquia, con el paisaje urbano como tema.\nLas figuras se recortan sobre fondos claros, trazadas con pincelada rápida y pocos colores fuertes: el rojo de los pañuelos y de las capas, el negro del toro.\nYa en 1978 la crítica hablaba de su «angustia hecha brochazos rápidos sobre el lienzo». Aquí esa angustia se vuelve trabajo, espera y lidia."
+    },
+    "audio": null
+  },
+  {
+    "id": "modulo3",
+    "zona": "ZONA_modulo3",
+    "parada": "PARADA_modulo3",
+    "titulo": {
+      "es": "Eclosiones internas"
+    },
+    "introduccion": {
+      "es": "En la serie Eclosiones internas, de 1991, Arcinaín deja el paisaje visible y mira hacia adentro. Seis cuadros llevan el mismo título, Furia compulsiva; el séptimo, Ojos cósmicos, nombra el tema que les dio: el cosmos.\nFormas como gotas o semillas brotan de racimos de color y se estiran sobre el fondo vacío. Están delineadas en negro, con colores planos, y entre ellas aparecen ojos que miran al visitante.\nLa prensa de los setenta ya hablaba de lienzos «cargados de energía solar» y de su serie Génesis de Dios. Estas obras pueden leerse como la continuación de esa búsqueda del origen y la energía."
+    },
+    "audio": null
+  },
+  {
+    "id": "modulo4",
+    "zona": "ZONA_modulo4",
+    "parada": "PARADA_modulo4",
+    "titulo": {
+      "es": "Plantas típicas"
+    },
+    "introduccion": {
+      "es": "Piñáceas, orquídeas, platanillas, helechos y veraneras: la serie Plantas típicas, de 1991, reúne la flora del paisaje colombiano.\nArcinaín no la copia hoja por hoja. La pinta de cerca, llenando todo el lienzo, con pinceladas largas que se cruzan y destellos de rojo, rosa y amarillo sobre el verde. Así cada cuadro se vuelve el movimiento de las plantas más que su retrato.\nSon nueve óleos de hasta 1,60 m: vale la pena verlos de lejos, como un follaje que rodea la sala, y de cerca, para seguir el gesto de cada trazo."
+    },
+    "audio": null
+  },
+  {
+    "id": "modulo5",
+    "zona": "ZONA_modulo5",
+    "parada": "PARADA_modulo5",
+    "titulo": {
+      "es": "El agua"
+    },
+    "introduccion": {
+      "es": "Esta es la sala más quieta del museo. Flor de loto, nenúfares que flotan en remansos y ríos de agua verde o naranja: el paisaje colombiano visto desde el agua, en óleos de 1991.\nAquí la pincelada se calma. Las hojas redondas de los nenúfares y sus flores blancas y rosadas se repiten sobre el espejo del agua, y la orilla cierra el cuadro con su vegetación oscura.\nComo todas las pinturas de estas salas, son de 1991: Arcinaín murió al año siguiente. Están entre las últimas obras que conocemos de él."
+    },
+    "audio": null
+  }
+]

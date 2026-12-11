@@ -12,6 +12,7 @@
     "tools:modulo-unico": "node tools/adaptar-modulo.mjs",
     "tools:optimizar": "node tools/optimizar-sala.mjs",
     "tools:colisiones": "node tools/probar-colisiones.mjs",
+    "tools:modulos": "node tools/generar-modulos.mjs",
     "viewer": "node tools/servir-visor.mjs"
   },
   "devDependencies": {

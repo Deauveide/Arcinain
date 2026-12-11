@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "perfil_derecho",
+    "sourcePath": "C:\\Users\\JUANC\\OneDrive\\Documentos\\Arcinain\\busto-img2threejs\\refs\\perfil_derecho.png",
+    "width": 768,
+    "height": 1020,
+    "foregroundCoverage": 0.4547,
+    "largestComponentFraction": 0.8559,
+    "pHash": 17230444206057612610,
+    "duplicateOfHash": null
+  }
+}

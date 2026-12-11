@@ -19,8 +19,8 @@
     "carga_sala": "No se pudo cargar la sala (assets/models/sala.glb). Revisa la consola del navegador."
   },
   "hud": {
-    "ayuda_escritorio": "W A S D o flechas: moverse · Q / E o flechas izquierda / derecha: girar · Ratón: mirar · Esc: liberar ratón",
-    "ayuda_movil": "Joystick: moverse · Arrastrar: mirar · Tocar el piso o una parada: ir allí"
+    "ayuda_escritorio": "W A S D o flechas: moverse · Q / E o flechas izquierda / derecha: girar · Ratón: mirar · Clic en una obra: verla de cerca (otra vez: devolverla) · Esc: liberar ratón",
+    "ayuda_movil": "Joystick: moverse · Arrastrar: mirar · Tocar una obra: verla de cerca (otra vez: devolverla) · Tocar el piso o una parada: ir allí"
   },
   "debug": {
     "titulo": "Depuración",

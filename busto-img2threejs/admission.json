@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "front",
+    "sourcePath": "C:\\Users\\JUANC\\OneDrive\\Documentos\\Arcinain\\busto\\IMG_20261123_195452.jpg",
+    "width": 3072,
+    "height": 4080,
+    "foregroundCoverage": 0.5229,
+    "largestComponentFraction": 0.9742,
+    "pHash": 12341107612880227048,
+    "duplicateOfHash": null
+  }
+}

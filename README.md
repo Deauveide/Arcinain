@@ -341,6 +341,15 @@ Puntos ya fijados:
 - **Muestra larga.** Backend y túnel como servicio o con gestor de procesos que los reinicie si caen. Evitar la suspensión del computador. Revisar la velocidad de subida.
 - **GitHub Pages (solo visor).** Límites: ≈ 1 GB por sitio, 100 MB por archivo. Git LFS no sirve: Pages no entrega los objetos LFS. Si el proyecto no cabe, las versiones `full` se alojan en otro servidor.
 
+### Publicar en línea (D-55)
+
+El visor ya está listo para publicarse como sitio estático: la carpeta `viewer/` se sube tal cual (sin build), con rutas relativas.
+
+- **GitHub Pages (en uso).** `.github/workflows/publicar.yml` publica `viewer/` en cada push a `main` que toque el visor. Dirección: `https://deauveide.github.io/Arcinain/`. Activación (una sola vez): Settings → Pages → Source: **GitHub Actions**. Para republicar a mano: pestaña Actions → "Publicar visor" → Run workflow.
+- **Otra plataforma (Netlify, Cloudflare Pages, Vercel).** Conectar el repositorio, sin comando de build, carpeta de publicación `viewer`. También vale arrastrar la carpeta `viewer/` en Netlify Drop.
+- Todas sirven por HTTPS, así que el botón "Entrar en VR" funciona desde el Quest.
+- Antes de subir cambios de contenido: `npm run tools:modulos` (textos de los tótems) y, si cambió la sala, `tools:optimizar` y `tools:colisiones`.
+
 ## Accesibilidad e idioma
 
 - Navegación por teclado, etiquetas en botones, contraste adecuado, subtítulos y respeto a "reducir movimiento".

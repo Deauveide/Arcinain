@@ -3,8 +3,8 @@ titulo: Río Verde, Puente Caldo
 artista: Arcinaín Muñoz
 anio: 1991
 tecnica: Óleo a pincel sobre lienzo
-alto_m: 1.6
-ancho_m: 1.2
+alto_m: 1.2
+ancho_m: 1.6
 serie: Paisajes
 tema: Paisaje colombiano
 codigo: JG-AM 1100

@@ -3,6 +3,8 @@
 //               ratón con puntero bloqueado para mirar.
 //   Celular:    joystick virtual (izquierda) para moverse; arrastrar (derecha) para mirar;
 //               tocar el piso o una parada para ir allí.
+//   Ambos:      tocar o hacer clic en una obra acerca la cámara hasta encuadrarla de frente con su
+//               ficha; tocarla otra vez devuelve al visitante a donde estaba (D-53).
 // El movimiento se comprueba contra los triángulos de COL_* (colisiones.js), con deslizamiento.
 
 import * as THREE from 'three';
@@ -19,6 +21,11 @@ const SENSIBILIDAD_RATON = 0.0022;
 const SENSIBILIDAD_TACTIL = 0.005;
 const LIMITE_PITCH = 1.35;      // rad: no mirar del todo hacia arriba o abajo
 const RADIO_JOYSTICK = 60;      // px
+const DURACION_VUELO = 0.9;     // s, acercarse a una obra o volver
+const MARGEN_ENCUADRE = 1.25;   // la obra y su ficha ocupan el 80 % de la vista
+const DISTANCIA_MINIMA = 0.8;   // m, nunca más cerca del muro que esto
+const MOVIMIENTO_REDUCIDO = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const suavizar = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);   // aceleración y frenado
 
 export class Navegacion {
   /**
@@ -49,6 +56,17 @@ export class Navegacion {
     this.mirada = { id: null, ultimoX: 0, ultimoY: 0, desplazamiento: 0, inicio: 0 };
 
     this.rayo = new THREE.Raycaster();
+    this.obras = [];          // mallas de las obras (presentacion.tocables)
+    // Si se asignan (main.js), tocar una obra la hace salir del marco en vez de mover la cámara (D-53)
+    this.alTocarObra = null;
+    this.alSoltarObra = null;
+    this.obraDestacada = () => false;
+    this.vuelo = null;        // traslado suave en curso
+    this.obraActual = null;   // obra a la que nos acercamos
+    this.retorno = null;      // dónde estaba el visitante antes de acercarse
+    // Arquitectura: tapa las obras de otras salas al apuntar a través de un muro
+    this.oclusores = [];
+    datos.raiz.traverse((o) => { if (o.isMesh && /^(ARQ|PISO)_/.test(o.name)) this.oclusores.push(o); });
     this._vincularEventos();
   }
 
@@ -71,10 +89,46 @@ export class Navegacion {
     this.colocar(pos.x, pos.z, guinadaDeDireccion(dir.x, dir.z));
   }
 
+  /** Acerca la cámara a una obra (malla de presentacion.tocables), o vuelve si ya estaba frente a ella. */
+  acercarseA(malla) {
+    if (this.obraActual === malla && this.retorno) {
+      const r = this.retorno;
+      this.obraActual = null;
+      this.retorno = null;
+      this._volar(r.x, r.z, r.yaw, r.pitch);
+      return;
+    }
+    const e = malla.userData.encuadre();
+    // Lo que debe caber en la vista: la obra con su marco y, a la izquierda, la ficha
+    const anchoVista = (e.ancho + e.ficha) * MARGEN_ENCUADRE;
+    const altoVista = e.alto * MARGEN_ENCUADRE;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(this.camara.fov) / 2);
+    const distancia = Math.max(DISTANCIA_MINIMA, altoVista / 2 / tanV, anchoVista / 2 / (tanV * this.camara.aspect));
+    const centro = e.centro.clone().addScaledVector(e.derecha, -e.ficha / 2);   // incluye la ficha
+    const destino = centro.clone().addScaledVector(e.frente, distancia);
+    const yaw = guinadaDeDireccion(-e.frente.x, -e.frente.z);
+    const pitch = Math.atan2(centro.y - (this._sueloEn(destino.x, destino.z) + ALTURA_OJOS), distancia);
+    if (!this.obraActual) this.retorno = { x: this.posicion.x, z: this.posicion.z, yaw: this.yaw, pitch: this.pitch };
+    this.obraActual = malla;
+    this._volar(destino.x, destino.z, yaw, pitch);
+  }
+
   /** Se mueve cada fotograma. dt en segundos. */
   update(dt) {
     if (!this.activo) return;
     const paso = Math.min(dt, 0.05);   // evita saltos grandes si la pestaña se pausó
+    if (this.vuelo) {
+      // Caminar o mover el joystick cancela el traslado y deja al visitante donde va
+      const quiereMoverse = this.joy.id !== null || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'].some((k) => this.teclas.has(k));
+      if (quiereMoverse) {
+        this.vuelo = null;
+        this.obraActual = null;
+        this.retorno = null;
+      } else {
+        this._avanzarVuelo(paso);
+        return;
+      }
+    }
 
     // Giro por teclado
     if (this.teclas.has('KeyQ') || this.teclas.has('ArrowLeft')) this.yaw += GIRO_TECLADO * paso;
@@ -97,6 +151,9 @@ export class Navegacion {
       az /= longitud;
     }
     if (longitud > 0.001) {
+      if (this.obraDestacada()) this.alSoltarObra?.();   // caminar devuelve la obra a su marco
+      this.obraActual = null;   // caminó: la próxima vez la obra vuelve a acercarse
+      this.retorno = null;
       const velocidad = this.teclas.has('ShiftLeft') || this.teclas.has('ShiftRight') ? VELOCIDAD_CORRER : VELOCIDAD;
       // Ejes horizontales de la vista: adelante = (-sen yaw, -cos yaw), derecha = (cos yaw, -sen yaw)
       const seno = Math.sin(this.yaw);
@@ -118,6 +175,47 @@ export class Navegacion {
   }
 
   // ------------------------------------------------------------ internos
+
+  /** Traslado suave (o instantáneo con prefers-reduced-motion) a una posición y mirada. */
+  _volar(x, z, yaw, pitch) {
+    if (MOVIMIENTO_REDUCIDO) {
+      this.colocar(x, z, yaw);
+      this.pitch = pitch;
+      this._aplicarCamara();
+      return;
+    }
+    // Giro por el camino más corto
+    let dYaw = (yaw - this.yaw) % (2 * Math.PI);
+    if (dYaw > Math.PI) dYaw -= 2 * Math.PI;
+    if (dYaw < -Math.PI) dYaw += 2 * Math.PI;
+    this.vuelo = { t: 0, x0: this.posicion.x, z0: this.posicion.z, yaw0: this.yaw, pitch0: this.pitch, x, z, dYaw, pitch };
+  }
+
+  _avanzarVuelo(paso) {
+    const v = this.vuelo;
+    v.t = Math.min(1, v.t + paso / DURACION_VUELO);
+    const k = suavizar(v.t);
+    this.posicion.x = v.x0 + (v.x - v.x0) * k;
+    this.posicion.z = v.z0 + (v.z - v.z0) * k;
+    this.yaw = v.yaw0 + v.dYaw * k;
+    this.pitch = v.pitch0 + (v.pitch - v.pitch0) * k;
+    this.suelo = this._sueloEn(this.posicion.x, this.posicion.z);
+    this._aplicarCamara();
+    if (v.t >= 1) this.vuelo = null;
+  }
+
+  _tocarObra(obra) {
+    if (this.alTocarObra) this.alTocarObra(obra);
+    else this.acercarseA(obra);
+  }
+
+  /** Obra bajo un punto de la pantalla (coordenadas normalizadas), si no la tapa un muro. */
+  _obraEn(ndc) {
+    if (this.obras.length === 0) return null;
+    this.rayo.setFromCamera(ndc, this.camara);
+    const impacto = this.rayo.intersectObjects([...this.obras, ...this.oclusores], false)[0];
+    return impacto && this.obras.includes(impacto.object) ? impacto.object : null;
+  }
 
   _aplicarCamara() {
     this.pitch = THREE.MathUtils.clamp(this.pitch, -LIMITE_PITCH, LIMITE_PITCH);
@@ -152,8 +250,21 @@ export class Navegacion {
 
   _vincularRaton() {
     // Clic en el lienzo bloquea el puntero para mirar libremente
-    this.lienzo.addEventListener('click', () => {
-      if (this.activo && document.pointerLockElement !== this.lienzo) {
+    // Clic en una obra: acercarse (con el puntero bloqueado se apunta con el centro de la vista).
+    // Clic en otro lugar: bloquea el puntero para mirar libremente
+    this.lienzo.addEventListener('click', (e) => {
+      if (!this.activo) return;
+      const bloqueado = document.pointerLockElement === this.lienzo;
+      const ndc = bloqueado ? new THREE.Vector2(0, 0)
+        : new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+      if (this.obraDestacada()) {
+        this.alSoltarObra?.();
+        return;
+      }
+      const obra = this._obraEn(ndc);
+      if (obra) {
+        this._tocarObra(obra);
+      } else if (!bloqueado) {
         Promise.resolve(this.lienzo.requestPointerLock?.()).catch(() => {});
       }
     });
@@ -232,18 +343,29 @@ export class Navegacion {
     L.addEventListener('pointercancel', soltar);
   }
 
-  /** Toque en pantalla: si cae sobre una parada, va a esa parada; si cae sobre el piso, va ahí. */
+  /** Toque en pantalla: obra → acercarse; parada → ir a la parada; piso → ir al punto tocado. */
   _tocar(clientX, clientY) {
     const ndc = new THREE.Vector2(
       (clientX / window.innerWidth) * 2 - 1,
       -(clientY / window.innerHeight) * 2 + 1
     );
+    if (this.obraDestacada()) {
+      this.alSoltarObra?.();
+      return;
+    }
+    const obra = this._obraEn(ndc);
+    if (obra) {
+      this._tocarObra(obra);
+      return;
+    }
     this.rayo.setFromCamera(ndc, this.camara);
     const objetivos = [...(this.datos.marcadoresParada ?? []), ...this.datos.pisos];
     const impactos = this.rayo.intersectObjects(objetivos, false);
     if (impactos.length === 0) return;
 
     const primero = impactos[0].object;
+    this.obraActual = null;
+    this.retorno = null;
     if (primero.userData.parada) {
       this.irANodo(this.datos.paradas.get(primero.userData.parada));
     } else {
